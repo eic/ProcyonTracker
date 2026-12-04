@@ -1,0 +1,37 @@
+name: advance
+
+# Records on each open issue the stages that can be observed elsewhere: a linked fix that is
+# merged, and a plan amendment that the code repository pins. See README.md.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/scripts/**", ".github/workflows/advance.yml"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx run pytest -q .github/scripts
+
+  advance:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    concurrency: advance
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/advance.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TRACKER: ${{ github.repository }}

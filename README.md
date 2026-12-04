@@ -39,7 +39,7 @@ What is not filed here:
 | File | the agent that met the problem (author, fixer or bump round), or a human | the worker's `gh-safe-issue-create`, or an issue form here |
 | Triage | `@eic/procyon-humans` | label the class and `accepted` or `declined`; assign an owner |
 | Resolve | the owner | where the table above says |
-| Record progress | the owner | the state labels below |
+| Record progress | the `advance` workflow where a stage can be observed, else the owner | the state labels below |
 | Close | the owner, or the pull request that makes the fix active | `Closes eic/ProcyonTracker#<n>` in that pull request, or by hand |
 
 **Agents file and comment; humans decide.** An agent never labels, assigns, closes or reopens an
@@ -83,6 +83,28 @@ is. The review engine marks each finding with who can act on it (`needs: plan`, 
 `environment`, `framework`); when every open finding of a pull request needs someone other than
 its author and the description links an open issue here, the worker stops sending fix rounds at
 it. It resumes when the head changes or the issue closes.
+
+A pull request **in any Procyon repository** that makes the fix of an issue (the plan amendment,
+the framework change, the worker release) carries, on a line of its own in its description:
+
+```text
+<!--procyon-fixes:v1 {"issue":"eic/ProcyonTracker#<n>"}-->
+```
+
+The workflow `advance` of this repository runs hourly, reads the pull requests that refer to each
+open issue, and records what it can observe, with a label and one comment that names its evidence:
+
+| Stage | Recorded when |
+| --- | --- |
+| `fix-merged` | a pull request of eic/Procyon, eic/ProcyonAnalyses, eic/ProcyonReview or eic/ProcyonWorker that carries the marker for the issue is merged |
+| `rolled-out` | for a `plan` issue: `plans.lock` of the code repository pins a commit that contains every such merged amendment |
+
+Everything else stays with a human: `accepted`, `declined`, `rolled-out` for the other classes,
+and closing. Only a merge in one of those four repositories counts, and merging there is a
+human's act; a marker on an unmerged pull request, or in any other repository, records nothing.
+A label the workflow applied can be removed by hand; it is applied again while the evidence
+holds, so decline an issue (`declined`) to stop it. The marker does not close the issue: the
+amendment being merged is not the analysis running on it.
 
 **Deferred** (planned, not in use). A pull request that may merge with a documented, tracked
 limitation will carry `procyon-deferred-on` and a declaration in the code repository. Until that

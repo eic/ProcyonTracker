@@ -1,4 +1,4 @@
-# The labels of this repository. Applied by humans; see "The life of an issue" in README.md.
+# The labels of this repository. Applied by humans, and `fix-merged` and `rolled-out` also by the `advance` workflow; see "The life of an issue" in README.md.
 - {name: "class: plan", color: "5319e7", description: "A gap in an analysis plan"}
 - {name: "class: stack", color: "1d76db", description: "A capability the shared EIC software lacks"}
 - {name: "class: input", color: "0e8a16", description: "A dataset that is missing, changed or unreadable"}
