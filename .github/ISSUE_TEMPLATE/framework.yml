@@ -1,0 +1,62 @@
+name: A defect in a human-owned part of Procyon
+description: A defect or a missing feature in scripts/, workflow/, CI, the rubrics, the review engine or the worker.
+title: "[framework] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Class `framework`. Read the [README](https://github.com/eic/ProcyonTracker/blob/main/README.md) first: what is filed here, and what an issue contains.
+  - type: input
+    id: analysis
+    attributes:
+      label: Analysis
+      description: The plan's id, <Area>/<AnalysisName>, or none.
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Target
+      description: The target's id, T<n>.<m>, if the matter belongs to one.
+  - type: textarea
+    id: met
+    attributes:
+      label: Where it was met
+      description: "The pull request, the review thread, the commit."
+    validations:
+      required: true
+  - type: textarea
+    id: matter
+    attributes:
+      label: What cannot be resolved there
+      description: "The matter, with the plan's sentence, the file and line, or the command and its output."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the pull request cannot resolve it
+      description: "Which rule puts it outside the pull request: the plan decides, a human-owned path, an upstream project, the storage."
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: What has been seen
+      description: "Every result already produced that bears on the decision: tables, counts, events inspected. Write 'nothing' if nothing."
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: "The possible resolutions, each with what it would mean. No recommendation that rests on a result."
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: "The observable state in which this issue can close."
+    validations:
+      required: true

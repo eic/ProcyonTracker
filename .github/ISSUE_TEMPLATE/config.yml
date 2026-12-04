@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A review finding you disagree with
+    url: https://github.com/eic/Procyon/pulls
+    about: Contest it in its thread on the pull request. It is not filed here.
+  - name: A new analysis or a new target
+    url: https://github.com/eic/ProcyonAnalyses
+    about: That is an analysis plan, written by a human in ProcyonAnalyses.

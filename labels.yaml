@@ -1,0 +1,10 @@
+# The labels of this repository. Applied by humans; see "The life of an issue" in README.md.
+- {name: "class: plan", color: "5319e7", description: "A gap in an analysis plan"}
+- {name: "class: stack", color: "1d76db", description: "A capability the shared EIC software lacks"}
+- {name: "class: input", color: "0e8a16", description: "A dataset that is missing, changed or unreadable"}
+- {name: "class: environment", color: "fbca04", description: "Container, CVMFS, cluster or network"}
+- {name: "class: framework", color: "d93f0b", description: "A human-owned part of Procyon"}
+- {name: "accepted", color: "0e8a16", description: "A human agrees it is real and has taken it"}
+- {name: "fix-merged", color: "c2e0c6", description: "The fix exists where it belongs; nothing runs on it yet"}
+- {name: "rolled-out", color: "bfdadc", description: "What the code repository consumes carries the fix"}
+- {name: "declined", color: "e4e669", description: "Will not be fixed as asked; the closing comment says what to do instead"}
